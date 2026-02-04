@@ -1,0 +1,25 @@
+# Environment and secrets
+.env
+.env.*
+.envrc.local
+
+# Private keys and certificates
+*.pem
+*.key
+id_rsa*
+
+# Claude Code local settings (machine-specific)
+.claude/settings.local.json
+
+# Credentials
+**/credentials.json
+**/secrets.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
