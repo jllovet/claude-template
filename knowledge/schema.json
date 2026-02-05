@@ -1,0 +1,200 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Project Knowledge Base Schema",
+  "description": "Schema for validating the project knowledge base entities file",
+  "type": "object",
+  "required": ["version", "updated_at", "entities"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version of the knowledge base format"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp of last update"
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Entity"
+      },
+      "description": "Array of knowledge base entities"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "Entity": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "description",
+        "verification_status",
+        "confidence",
+        "sources",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z]+-[0-9]+$",
+          "description": "Unique identifier with type prefix (e.g., arch-001, dec-002)"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Human-readable name for the entity"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "architecture",
+            "convention",
+            "decision",
+            "dependency",
+            "pattern",
+            "constraint",
+            "concept",
+            "process"
+          ],
+          "description": "Category of knowledge this entity represents"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Detailed description of the entity"
+        },
+        "verification_status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "observed",
+            "inferred",
+            "disputed",
+            "deprecated"
+          ],
+          "description": "How confident we are in this entity's accuracy"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Confidence score from 0.0 (speculative) to 1.0 (certain)"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Source"
+          },
+          "minItems": 1,
+          "description": "At least one source must be provided"
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Relationship"
+          },
+          "default": [],
+          "description": "Connections to other entities"
+        },
+        "linear_issues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]+-[0-9]+$"
+          },
+          "default": [],
+          "description": "Related issue tracker IDs (e.g., PROJECT-123)"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "default": [],
+          "description": "Freeform tags for categorization"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when entity was created"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when entity was last updated"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Source": {
+      "type": "object",
+      "required": ["type", "reference"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "file",
+            "issue",
+            "url",
+            "session",
+            "documentation",
+            "code_review",
+            "discussion"
+          ],
+          "description": "Type of source"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Path, URL, issue ID, or description of the source"
+        },
+        "accessed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when the source was consulted"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional context about the source"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Relationship": {
+      "type": "object",
+      "required": ["target_id", "type"],
+      "properties": {
+        "target_id": {
+          "type": "string",
+          "pattern": "^[a-z]+-[0-9]+$",
+          "description": "ID of the related entity"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "depends_on",
+            "implements",
+            "contradicts",
+            "supersedes",
+            "related_to",
+            "part_of",
+            "constrained_by"
+          ],
+          "description": "Type of relationship"
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional description of the relationship"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

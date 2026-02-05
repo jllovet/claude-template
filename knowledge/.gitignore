@@ -1,0 +1,24 @@
+# Backups
+*.bak
+*.backup
+entities.*.json
+!entities.json
+
+# Temp files
+*.tmp
+*.temp
+
+# Editor files
+*.swp
+*.swo
+*~
+.*.swp
+
+# Generated exports
+*.csv
+*.xlsx
+*.html
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -44,6 +44,22 @@ git fetch origin main && git branch --show-current  # Must NOT be "main"
 | Architecture | `docs/ARCHITECTURE.md` |
 | Roadmap | `docs/ROADMAP.md` |
 | API Docs | `docs/api/` |
+| Knowledge Base | `knowledge/` |
+
+---
+
+## Knowledge Base
+
+The project maintains a persistent knowledge base in `knowledge/` that serves as institutional memory across Claude Code sessions.
+
+### How to Use
+
+- **Before research**: Query `knowledge/entities.json` for existing knowledge on the topic
+- **Confidence thresholds**: Entities with confidence >= 0.7 are safe to use for implementation decisions; lower confidence entities should be verified first
+- **After discoveries**: Add new entities using the `/update-kb` skill
+- **Contradictions**: Never silently overwrite — use `contradicts` relationships and `disputed` status
+
+See `knowledge/README.md` for full documentation on entity types, verification statuses, and guidelines.
 
 ---
 
